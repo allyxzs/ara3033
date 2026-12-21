@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3033 · Myth Chronicler · Tales</title><meta name="description" content="Fairy tales, fables and storytellers who shaped our imagination.">
+<style>
+:root{--c:#be185d;--soft:#fce7f3}*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--soft);color:#1c1917}
+header{background:var(--c);color:#fff;padding:1.2rem}header h1{margin:.2rem 0;font-size:1.5rem}.icon{font-size:2.2rem}
+main{max-width:960px;margin:auto;padding:1rem;display:grid;gap:1rem}section{background:#fff;border-radius:14px;padding:1rem;box-shadow:0 2px 8px #0002}
+button,select,input,textarea{font:inherit;padding:.45rem .6rem;border-radius:8px;border:1px solid #a8a29e}button{background:var(--c);color:#fff;border:0;cursor:pointer;margin:.15rem}
+button.ghost{background:#fff;color:var(--c);border:1px solid var(--c)}button.done{opacity:.45}
+.card{border:1px solid #e7e5e4;border-radius:10px;padding:.7rem;margin:.5rem 0}label{display:block;margin:.4rem 0}
+textarea{width:100%;min-height:90px}footer{text-align:center;padding:1rem;color:#57534e}
+.layout1 section{border-left:6px solid var(--c)}.layout2 section{border-top:6px solid var(--c)}
+.layout3 main{max-width:760px}.layout3 section{border-radius:4px}.layout4 section{border:2px dashed var(--c)}
+.tl{border-left:4px solid var(--c);margin-left:.6rem;padding-left:1rem}.tl div{margin:.6rem 0}
+</style></head><body class="layout3">
+<header><div class="icon">📖</div><h1 id="h1"></h1><p id="tag"></p>
+<label>🌐 <select id="lang"><option value="en">English</option><option value="pt">Português</option><option value="es">Español</option></select></label></header>
+<main>
+<section><h2 id="toolH"></h2><div id="tool" data-tool="tales"></div></section>
+<section><h2 id="factsH"></h2><input id="q" type="search" style="width:100%"><div id="facts"></div></section>
+<section><h2 id="quizH"></h2><div id="quiz"></div><button id="check"></button> <strong id="score"></strong><div id="feedback"></div></section>
+<section><h2 id="notesH"></h2><textarea id="notes"></textarea><p id="saveNote"></p></section>
+</main><footer>ARA 3033 · <a href="https://allyxzs.github.io/ara3099/" id="home"></a></footer>
+<script>
+const D={"num": 3033, "role": 3, "theme": "tales", "kind": "story", "content": {"facts": [{"en": "Charles Perrault published Tales of Mother Goose in 1697, including early literary versions of Cinderella and Sleeping Beauty.", "es": "Charles Perrault publicó Cuentos de Mamá Ganso en 1697, con versiones literarias tempranas de Cenicienta y La Bella Durmiente.", "pt": "Charles Perrault publicou Contos da Mamãe Ganso em 1697, com versões literárias antigas de Cinderela e A Bela Adormecida."}, {"en": "The Brothers Grimm published their first collection of German folk tales in 1812.", "es": "Los hermanos Grimm publicaron su primera colección de cuentos populares alemanes en 1812.", "pt": "Os Irmãos Grimm publicaram sua primeira coletânea de contos populares alemães em 1812."}, {"en": "Hans Christian Andersen published his first fairy-tale booklet in 1835, later writing The Little Mermaid and The Snow Queen.", "es": "Hans Christian Andersen publicó su primer librito de cuentos de hadas en 1835, y luego escribió La Sirenita y La Reina de las Nieves.", "pt": "Hans Christian Andersen publicou seu primeiro livreto de contos de fadas em 1835, escrevendo depois A Pequena Sereia e A Rainha da Neve."}, {"en": "In the frame story of One Thousand and One Nights, Scheherazade tells stories night after night to delay her execution.", "es": "En la historia marco de Las mil y una noches, Sherezade cuenta historias noche tras noche para retrasar su ejecución.", "pt": "Na história-moldura de As Mil e Uma Noites, Sherazade conta histórias noite após noite para adiar sua execução."}, {"en": "Giambattista Basile's Pentamerone (1634–1636) is one of the earliest collections of European fairy tales.", "es": "El Pentamerone de Giambattista Basile (1634–1636) es una de las primeras colecciones de cuentos de hadas europeos.", "pt": "O Pentamerone de Giambattista Basile (1634–1636) é uma das primeiras coletâneas de contos de fadas europeus."}, {"en": "Fables attributed to Aesop, a storyteller of ancient Greece, often use talking animals to teach a moral.", "es": "Las fábulas atribuidas a Esopo, narrador de la antigua Grecia, usan animales parlantes para enseñar una moraleja.", "pt": "Fábulas atribuídas a Esopo, contador da Grécia antiga, usam animais falantes para ensinar uma moral."}], "items": [{"detail": {"en": "A short magical story with wonder, transformation and often a happy ending. Not every fairy tale actually contains a fairy.", "es": "Una historia corta y mágica, con encanto, transformación y a menudo un final feliz. No todo cuento de hadas contiene un hada.", "pt": "Uma história curta e mágica, com encantamento, transformação e muitas vezes final feliz. Nem todo conto de fadas tem uma fada de verdade."}, "name": {"en": "Fairy Tale", "es": "Cuento de Hadas", "pt": "Conto de Fadas"}}, {"detail": {"en": "A brief tale, often with talking animals, ending in a clear moral lesson. Aesop's tortoise and hare is a classic example.", "es": "Un cuento breve, a menudo con animales parlantes, que termina con una moraleja clara. La tortuga y la liebre de Esopo es un ejemplo clásico.", "pt": "Um conto breve, muitas vezes com animais falantes, que termina com uma lição moral clara. A tartaruga e a lebre de Esopo é um exemplo clássico."}, "name": {"en": "Fable", "es": "Fábula", "pt": "Fábula"}}, {"detail": {"en": "A story within a story, where a narrator introduces many smaller tales. Scheherazade's nights are the most famous example.", "es": "Una historia dentro de otra historia, donde un narrador presenta muchos cuentos menores. Las noches de Sherezade son el ejemplo más famoso.", "pt": "Uma história dentro de outra história, em que um narrador apresenta muitos contos menores. As noites de Sherazade são o exemplo mais famoso."}, "name": {"en": "Frame Story", "es": "Historia Marco", "pt": "História-Moldura"}}, {"detail": {"en": "A traditional story passed down orally, changing slightly with each teller. Collectors like the Grimms wrote many of them down.", "es": "Una historia tradicional transmitida oralmente, que cambia un poco con cada narrador. Recopiladores como los Grimm escribieron muchas de ellas.", "pt": "Uma história tradicional transmitida oralmente, mudando um pouco a cada contador. Coletores como os Grimm registraram muitas delas."}, "name": {"en": "Folk Tale", "es": "Cuento Popular", "pt": "Conto Popular"}}, {"detail": {"en": "A tale centred on magic objects, quests and impossible tasks. Three wishes and three brothers are common patterns.", "es": "Un cuento centrado en objetos mágicos, búsquedas y tareas imposibles. Tres deseos y tres hermanos son patrones comunes.", "pt": "Um conto centrado em objetos mágicos, buscas e tarefas impossíveis. Três desejos e três irmãos são padrões comuns."}, "name": {"en": "Wonder Tale", "es": "Cuento de Maravillas", "pt": "Conto de Maravilha"}}, {"detail": {"en": "An original tale written by a known author in folk style, like Andersen's. It blends invention with traditional motifs.", "es": "Un cuento original escrito por un autor conocido en estilo popular, como los de Andersen. Mezcla invención con motivos tradicionales.", "pt": "Um conto original escrito por um autor conhecido em estilo popular, como os de Andersen. Mistura invenção com motivos tradicionais."}, "name": {"en": "Literary Fairy Tale", "es": "Cuento de Hadas Literario", "pt": "Conto de Fadas Literário"}}], "name": {"en": "Tales", "es": "Cuentos", "pt": "Contos"}, "quiz": [{"answer": 0, "options": [{"en": "Charles Perrault", "es": "Charles Perrault", "pt": "Charles Perrault"}, {"en": "Hans Christian Andersen", "es": "Hans Christian Andersen", "pt": "Hans Christian Andersen"}, {"en": "Aesop", "es": "Esopo", "pt": "Esopo"}], "q": {"en": "Who published Tales of Mother Goose in 1697?", "es": "¿Quién publicó Cuentos de Mamá Ganso en 1697?", "pt": "Quem publicou Contos da Mamãe Ganso em 1697?"}}, {"answer": 2, "options": [{"en": "Cinderella", "es": "Cenicienta", "pt": "Cinderela"}, {"en": "The Snow Queen", "es": "La Reina de las Nieves", "pt": "A Rainha da Neve"}, {"en": "Scheherazade", "es": "Sherezade", "pt": "Sherazade"}], "q": {"en": "In One Thousand and One Nights, who tells the stories?", "es": "En Las mil y una noches, ¿quién cuenta las historias?", "pt": "Em As Mil e Uma Noites, quem conta as histórias?"}}, {"answer": 1, "options": [{"en": "1697", "es": "1697", "pt": "1697"}, {"en": "1812", "es": "1812", "pt": "1812"}, {"en": "1835", "es": "1835", "pt": "1835"}], "q": {"en": "When did the Brothers Grimm publish their first tale collection?", "es": "¿Cuándo publicaron los hermanos Grimm su primera colección de cuentos?", "pt": "Quando os Irmãos Grimm publicaram sua primeira coletânea de contos?"}}], "tagline": {"en": "Fairy tales, fables and storytellers who shaped our imagination.", "es": "Cuentos de hadas, fábulas y narradores que moldearon nuestra imaginación.", "pt": "Contos de fadas, fábulas e contadores de histórias que moldaram nossa imaginação."}, "terms": [{"def": {"en": "A recurring element in stories, such as a magic mirror or a forbidden door.", "es": "Un elemento recurrente en las historias, como un espejo mágico o una puerta prohibida.", "pt": "Um elemento recorrente nas histórias, como um espelho mágico ou uma porta proibida."}, "term": {"en": "Motif", "es": "Motivo", "pt": "Motivo"}}, {"def": {"en": "The lesson a story is meant to teach its audience.", "es": "La lección que una historia pretende enseñar a su público.", "pt": "A lição que uma história pretende ensinar ao seu público."}, "term": {"en": "Moral", "es": "Moraleja", "pt": "Moral"}}, {"def": {"en": "Stories and knowledge passed on by speaking and listening rather than writing.", "es": "Historias y conocimientos transmitidos hablando y escuchando, no por escrito.", "pt": "Histórias e conhecimentos transmitidos pela fala e pela escuta, e não pela escrita."}, "term": {"en": "Oral Tradition", "es": "Tradición Oral", "pt": "Tradição Oral"}}, {"def": {"en": "The main character whose journey drives the story.", "es": "El personaje principal cuyo viaje impulsa la historia.", "pt": "O personagem principal cuja jornada move a história."}, "term": {"en": "Protagonist", "es": "Protagonista", "pt": "Protagonista"}}]}, "str": {"en": {"facts": "Facts & lore", "search": "Search facts…", "quiz": "Quiz", "score": "Score", "check": "Check answers", "tool": "Creative tool", "notes": "My notes", "fav": "Favorite", "save": "Saved locally in your browser.", "correct": "Correct!", "wrong": "Not quite.", "home": "Catalog hub", "generate": "Generate", "again": "Generate another", "seed": "Seed word (optional)", "name": "Name", "title": "Title", "detail": "Detail", "date": "Date", "add": "Add entry", "records": "My journal", "remove": "Remove", "question": "Ask a fictional question…", "oracleNote": "Fictional oracle for fun and storytelling — not a prediction.", "mapNote": "Imaginary map generated from your seed.", "power": "Power", "wisdom": "Wisdom", "courage": "Courage", "mystery": "Mystery", "sheet": "Character sheet", "elements": "Elements", "copyHint": "Copy your creation into your notes to keep it."}, "pt": {"facts": "Fatos & folclore", "search": "Buscar fatos…", "quiz": "Quiz", "score": "Pontos", "check": "Conferir respostas", "tool": "Ferramenta criativa", "notes": "Minhas notas", "fav": "Favorito", "save": "Salvo localmente no seu navegador.", "correct": "Correto!", "wrong": "Não foi dessa vez.", "home": "Hub catálogo", "generate": "Gerar", "again": "Gerar outro", "seed": "Palavra-semente (opcional)", "name": "Nome", "title": "Título", "detail": "Detalhe", "date": "Data", "add": "Adicionar registro", "records": "Meu diário", "remove": "Remover", "question": "Faça uma pergunta fictícia…", "oracleNote": "Oráculo fictício, para diversão e histórias — não é previsão.", "mapNote": "Mapa imaginário gerado da sua semente.", "power": "Poder", "wisdom": "Sabedoria", "courage": "Coragem", "mystery": "Mistério", "sheet": "Ficha de personagem", "elements": "Elementos", "copyHint": "Copie sua criação para as notas para guardá-la."}, "es": {"facts": "Datos y folclore", "search": "Buscar datos…", "quiz": "Cuestionario", "score": "Puntos", "check": "Revisar respuestas", "tool": "Herramienta creativa", "notes": "Mis notas", "fav": "Favorito", "save": "Guardado localmente en tu navegador.", "correct": "¡Correcto!", "wrong": "No es esa.", "home": "Hub catálogo", "generate": "Generar", "again": "Generar otro", "seed": "Palabra semilla (opcional)", "name": "Nombre", "title": "Título", "detail": "Detalle", "date": "Fecha", "add": "Añadir registro", "records": "Mi diario", "remove": "Quitar", "question": "Haz una pregunta ficticia…", "oracleNote": "Oráculo ficticio, para divertirse e inventar historias: no es una predicción.", "mapNote": "Mapa imaginario generado desde tu semilla.", "power": "Poder", "wisdom": "Sabiduría", "courage": "Valor", "mystery": "Misterio", "sheet": "Ficha de personaje", "elements": "Elementos", "copyHint": "Copia tu creación en tus notas para guardarla."}}, "toolTitle": {"en": "Tale spinner", "pt": "Fiador de contos", "es": "Hilador de cuentos"}, "roleNames": {"en": "Myth Chronicler", "pt": "Cronista dos Mitos", "es": "Cronista de los Mitos"}};
+const NS='ara3033:';
+let lang=localStorage.getItem(NS+'lang')||'en';
+const $=id=>document.getElementById(id);
+const S=()=>D.str[lang], C=()=>D.content;
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function elementsHTML(){return '<h3>'+S().elements+'</h3>'+C().items.map(i=>`<div class="card"><strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}</div>`).join('')+'<h3>'+S().facts+'</h3>'+C().terms.map(t=>`<div class="card"><strong>${escH(t.term[lang])}</strong> — ${escH(t.def[lang])}</div>`).join('')}
+const SYL=['ara','bel','cor','dra','el','fen','gal','hal','ith','jor','kel','lum','mir','nor','or','pel','quel','rin','sel','thor','ul','vel','wyn','yor','zel','an','is','on','ia','ea'];
+function seeded(str){let h=2166136261;for(const c of String(str)){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return()=>{h=Math.imul(h^h>>>15,2246822507);h^=h>>>13;return(h>>>0)/4294967296}}
+function makeName(r){const n=2+Math.floor(r()*2);let s='';for(let i=0;i<n;i++)s+=SYL[Math.floor(r()*SYL.length)];return s[0].toUpperCase()+s.slice(1)}
+function pick(r,a){return a[Math.floor(r()*a.length)]}
+function tool(){
+ const el=$('tool'), k=D.kind;
+ if(k==='gen'||k==='story'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('seed').value||Math.random())+D.num);const i=pick(r,C().items),t=pick(r,C().terms),f=pick(r,C().facts)[lang];
+   $('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em><br>${escH(f)}`};
+ }
+ else if(k==='journal'){
+  el.innerHTML=`<label>${S().date} <input id="d1" type="date"></label><label>${S().title} <input id="t1"></label><label>${S().detail} <input id="t2"></label>
+  <button id="add">${S().add}</button> <button id="gen" class="ghost">${S().generate}</button><div class="card" id="out"></div><h3>${S().records}</h3><ul id="list"></ul>${elementsHTML()}`;
+  const draw=()=>{const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   $('list').innerHTML=a.map((r,x)=>`<li><strong>${escH(r.d||'')}</strong> ${escH(r.t)} — ${escH(r.x)} <button data-rm="${x}" class="ghost">${S().remove}</button></li>`).join('');
+   $('list').querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.rm,1);localStorage.setItem(NS+'journal',JSON.stringify(a));draw()})};
+  $('add').onclick=()=>{if(!$('t1').value.trim())return;const a=JSON.parse(localStorage.getItem(NS+'journal')||'[]');
+   a.unshift({d:$('d1').value,t:$('t1').value,x:$('t2').value});localStorage.setItem(NS+'journal',JSON.stringify(a));$('t1').value=$('t2').value='';draw()};
+  $('gen').onclick=()=>{const r=seeded(Math.random()+D.num);const i=pick(r,C().items);$('out').textContent=i.name[lang]+': '+i.detail[lang]};
+  draw();
+ }
+ else if(k==='sheet'){
+  el.innerHTML=`<label>${S().name} <input id="nm"></label><label>${S().title} <select id="sel">${C().items.map((i,x)=>`<option value="${x}">${escH(i.name[lang])}</option>`).join('')}</select></label>
+  ${['power','wisdom','courage','mystery'].map(a=>`<label>${S()[a]} <input type="range" id="st-${a}" min="1" max="10" value="5"> <span id="v-${a}">5</span></label>`).join('')}
+  <button id="gen">${S().generate}</button><div class="card" id="out"></div><p><small>${S().copyHint}</small></p>${elementsHTML()}`;
+  ['power','wisdom','courage','mystery'].forEach(a=>$('st-'+a).oninput=e=>$('v-'+a).textContent=e.target.value);
+  $('gen').onclick=()=>{const i=C().items[$('sel').value];const r=seeded(($('nm').value||'x')+D.num);
+   const stats=['power','wisdom','courage','mystery'].map(a=>S()[a]+' '+'★'.repeat(+$('st-'+a).value)).join(' · ');
+   $('out').innerHTML=`<strong>${escH($('nm').value||makeName(r))}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}<br>${stats}`};
+ }
+ else if(k==='map'){
+  el.innerHTML=`<label>${S().seed} <input id="seed"></label><button id="gen">${S().generate}</button><p><small>${S().mapNote}</small></p><div id="map"></div><div class="card" id="out"></div>${elementsHTML()}`;
+  const draw=()=>{const r=seeded(($('seed').value||'ara')+D.num);const cells=[];
+   const glyphs=['·','·','🌲','⛰️','🌊','🏰','✨','🌀','💎','🌙'];
+   for(let y=0;y<10;y++){let row='';for(let x=0;x<16;x++)row+=pick(r,glyphs)+' ';cells.push(row)}
+   $('map').innerHTML=`<pre style="font-size:1.15rem;line-height:1.5;overflow-x:auto;background:#111827;color:#e5e7eb;padding:1rem;border-radius:12px">${cells.join(String.fromCharCode(10))}</pre>`;
+   const i=pick(r,C().items);$('out').innerHTML=`<strong>${makeName(r)}</strong> — ${escH(i.name[lang])}<br>${escH(i.detail[lang])}`};
+  $('gen').onclick=draw;draw();
+ }
+ else if(k==='oracle'){
+  el.innerHTML=`<label>${S().question} <input id="q1" style="width:100%"></label><button id="gen">${S().generate}</button>
+  <div class="card" id="out"></div><p><small>${S().oracleNote}</small></p>${elementsHTML()}`;
+  $('gen').onclick=()=>{const r=seeded(($('q1').value||Math.random())+D.num+Date.now()%7);const i=pick(r,C().items),t=pick(r,C().terms);
+   $('out').innerHTML=`🔮 <strong>${escH(i.name[lang])}</strong><br>${escH(i.detail[lang])}<br><em>${escH(t.term[lang])}: ${escH(t.def[lang])}</em>`};
+ }
+ else if(k==='maze'){
+  el.innerHTML=`<button id="gen">${S().again}</button><div id="maze" style="font-size:1.3rem;line-height:1.35;margin-top:.6rem"></div><p id="msg"></p>${elementsHTML()}`;
+  let grid=[],px=1,py=1;
+  const draw=()=>{$('maze').innerHTML=grid.map((row,y)=>row.map((c,x)=>(x===px&&y===py)?'🧙':c).join('')).join('<br>')};
+  const build=()=>{const W=15,H=11;grid=Array.from({length:H},()=>Array(W).fill('⬛'));
+   const r=seeded(Math.random()+D.num);const stack=[[1,1]];grid[1][1]='⬜';
+   while(stack.length){const [x,y]=stack[stack.length-1];const dirs=[[2,0],[-2,0],[0,2],[0,-2]].filter(([dx,dy])=>x+dx>0&&x+dx<W-1&&y+dy>0&&y+dy<H-1&&grid[y+dy][x+dx]==='⬛');
+    if(!dirs.length){stack.pop();continue}const [dx,dy]=pick(r,dirs);grid[y+dy/2][x+dx/2]='⬜';grid[y+dy][x+dx]='⬜';stack.push([x+dx,y+dy])}
+   grid[H-2][W-2]='💎';px=1;py=1;$('msg').textContent='';draw()};
+  $('gen').onclick=build;build();
+  el.tabIndex=0;el.onkeydown=e=>{const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(!d)return;e.preventDefault();
+   const nx=px+d[0],ny=py+d[1];if(grid[ny]&&grid[ny][nx]!=='⬛'){px=nx;py=ny;draw();if(grid[py][px]==='💎')$('msg').textContent='💎 '+S().correct}};
+ }
+ else if(k==='hunt'){
+  el.innerHTML=`<button id="gen">${S().generate}</button><div class="card" id="out"></div><div id="opts"></div><p id="msg"></p>${elementsHTML()}`;
+  let target=0,step=0;
+  const start=()=>{step=0;const r=seeded(Math.random()+D.num);target=Math.floor(r()*C().items.length);next()};
+  const next=()=>{const i=C().items[target];$('out').textContent=(step+1)+'/3 — '+i.detail[lang];
+   $('opts').innerHTML=C().items.map((it,x)=>`<button data-x="${x}" class="ghost">${escH(it.name[lang])}</button>`).join('');
+   $('opts').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(+b.dataset.x===target){step++;$('msg').textContent=S().correct;
+     if(step>=3){$('out').textContent='💎 '+S().correct;$('opts').innerHTML=''}else{target=(target+1+Math.floor(Math.random()*5))%C().items.length;next()}}
+    else $('msg').textContent=S().wrong})};
+  $('gen').onclick=start;start();
+ }
+}
+function render(){
+ document.documentElement.lang=lang==='pt'?'pt-BR':lang;$('lang').value=lang;
+ $('h1').textContent=`ARA ${D.num} · ${D.roleNames[lang]} · ${C().name[lang]}`;$('tag').textContent=C().tagline[lang];
+ $('toolH').textContent=S().tool+': '+D.toolTitle[lang];$('factsH').textContent=S().facts;$('q').placeholder=S().search;
+ $('quizH').textContent=S().quiz;$('check').textContent=S().check;$('notesH').textContent=S().notes;$('saveNote').textContent=S().save;$('home').textContent=S().home;
+ const favs=JSON.parse(localStorage.getItem(NS+'favs')||'[]');
+ const drawFacts=()=>{const q=$('q').value.toLowerCase();$('facts').innerHTML=C().facts.map((f,i)=>({f,i})).filter(x=>x.f[lang].toLowerCase().includes(q)).map(x=>`<div class="card">${escH(x.f[lang])} <button data-fav="${x.i}">${favs.includes(x.i)?'★':'☆'} ${S().fav}</button></div>`).join('');
+  $('facts').querySelectorAll('[data-fav]').forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;const a=JSON.parse(localStorage.getItem(NS+'favs')||'[]');const j=a.indexOf(i);j<0?a.push(i):a.splice(j,1);localStorage.setItem(NS+'favs',JSON.stringify(a));render()})};
+ $('q').oninput=drawFacts;drawFacts();
+ $('quiz').innerHTML=C().quiz.map((qq,i)=>`<div class="card"><p>${escH(qq.q[lang])}</p>${qq.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${escH(o[lang])}</label>`).join('')}</div>`).join('');
+ $('score').textContent=S().score+': '+(localStorage.getItem(NS+'score')||'0');
+ tool();
+}
+$('check').onclick=()=>{let sc=0;const fb=C().quiz.map((qq,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const ok=sel&&+sel.value===qq.answer;if(ok)sc++;return (i+1)+'. '+(ok?S().correct:S().wrong)});localStorage.setItem(NS+'score',sc);$('score').textContent=S().score+': '+sc+'/3';$('feedback').innerHTML=fb.join('<br>')};
+$('lang').onchange=e=>{lang=e.target.value;localStorage.setItem(NS+'lang',lang);render()};
+$('notes').value=localStorage.getItem(NS+'notes')||'';$('notes').oninput=e=>localStorage.setItem(NS+'notes',e.target.value);
+render();
+</script></body></html>
